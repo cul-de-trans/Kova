@@ -1,0 +1,1161 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kova Workshop | Loui Yuen 袁潔敏</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Stark Sans-Serif for contemporary art feel -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        stark: ['Space Grotesk', 'Noto Sans TC', 'sans-serif'],
+                        sans: ['Inter', 'Noto Sans TC', 'system-ui', 'sans-serif'],
+                    },
+                    colors: {
+                        stark: {
+                            white: '#FFFFFF',
+                            chalk: '#F9F9FB',
+                            ink: '#0D0D0E',
+                            muted: '#6B7280',
+                            border: '#111111',
+                            borderLight: '#E5E7EB',
+                            blue: '#0022FF' /* High contrast contemporary cobalt blue */
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Inter', 'Noto Sans TC', sans-serif;
+            background-color: #FFFFFF;
+            color: #0D0D0E;
+            -webkit-font-smoothing: antialiased;
+        }
+        .stark-heading {
+            font-family: 'Space Grotesk', 'Noto Sans TC', sans-serif;
+            font-weight: 700;
+        }
+        /* Crisp custom grid borders */
+        .grid-border-all {
+            border: 1px solid #111111;
+        }
+        .grid-border-b {
+            border-bottom: 1px solid #111111;
+        }
+        .grid-border-r {
+            border-right: 1px solid #111111;
+        }
+    </style>
+</head>
+<body class="selection:bg-stark-blue selection:text-white overflow-x-hidden min-h-screen flex flex-col">
+
+    <!-- Stark Border Top Accent -->
+    <div class="h-2 bg-stark-ink w-full"></div>
+
+    <!-- Sticky Navigation Bar (Stark Art-Gallery Grid) -->
+    <nav class="sticky top-0 z-50 bg-white border-b-2 border-stark-ink backdrop-blur-md transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Brand Logo (Bold Sans / Block layout) -->
+                <div class="flex items-center">
+                    <a href="#hero" class="group flex flex-col sm:flex-row sm:items-baseline sm:space-x-3">
+                        <span class="stark-heading text-xl sm:text-2xl font-black tracking-tighter text-stark-ink group-hover:text-stark-blue transition duration-200">KOVA WORKSHOP /</span>
+                        <span class="text-xs tracking-widest text-stark-muted uppercase font-bold group-hover:text-stark-ink transition duration-200">LOUI YUEN</span>
+                    </a>
+                </div>
+
+                <!-- Desktop Menu (Minimal Text) -->
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="#about" class="text-xs font-bold uppercase tracking-widest text-stark-ink hover:text-stark-blue transition" data-i18n="navAbout">關於 About</a>
+                    <a href="#philosophy" class="text-xs font-bold uppercase tracking-widest text-stark-ink hover:text-stark-blue transition" data-i18n="navRoles">實踐 Roles</a>
+                    <a href="#works" class="text-xs font-bold uppercase tracking-widest text-stark-ink hover:text-stark-blue transition" data-i18n="navWorks">精選 Works</a>
+                    <a href="#archive" class="text-xs font-bold uppercase tracking-widest text-stark-ink hover:text-stark-blue transition" data-i18n="navArchive">檔案 Archive</a>
+                    <a href="#contact" class="text-xs font-bold uppercase tracking-widest text-stark-ink hover:text-stark-blue transition" data-i18n="navContact">聯絡 Contact</a>
+                </div>
+
+                <!-- Right Lang Selector (Stark Block Button) -->
+                <div class="flex items-center space-x-3">
+                    <button id="langToggle" class="px-3.5 py-1.5 border-2 border-stark-ink bg-white text-xs font-black tracking-widest text-stark-ink hover:bg-stark-ink hover:text-white transition duration-200 shadow-[2px_2px_0px_0px_rgba(13,13,14,1)] active:translate-x-[1px] active:translate-y-[1px] active:shadow-none">
+                        <span>EN / 繁</span>
+                    </button>
+
+                    <!-- Mobile Menu Button -->
+                    <button id="mobileMenuBtn" class="md:hidden p-2 text-stark-ink focus:outline-none">
+                        <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path id="menuIcon" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M4 6h16M4 12h16M4 18h16" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobileMenu" class="hidden md:hidden bg-white border-t border-stark-ink">
+            <div class="px-4 py-4 space-y-2 text-left font-bold text-sm divide-y divide-stark-borderLight">
+                <a href="#about" class="mobile-nav-link block py-3 text-stark-ink hover:text-stark-blue" data-i18n="navAbout">關於 About</a>
+                <a href="#philosophy" class="mobile-nav-link block py-3 text-stark-ink hover:text-stark-blue" data-i18n="navRoles">實踐 Roles</a>
+                <a href="#works" class="mobile-nav-link block py-3 text-stark-ink hover:text-stark-blue" data-i18n="navWorks">精選 Works</a>
+                <a href="#archive" class="mobile-nav-link block py-3 text-stark-ink hover:text-stark-blue" data-i18n="navArchive">檔案 Archive</a>
+                <a href="#contact" class="mobile-nav-link block py-3 text-stark-ink hover:text-stark-blue" data-i18n="navContact">聯絡 Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section (Poster Grid / Architectural Look) -->
+    <header id="hero" class="relative bg-stark-chalk border-b-2 border-stark-ink py-20 lg:py-32 overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+                
+                <!-- Main Header Poster Box -->
+                <div class="lg:col-span-8 flex flex-col justify-between space-y-8">
+                    <!-- High Contrast Label -->
+                    <div>
+                        <span class="inline-block bg-stark-ink text-white text-[10px] tracking-[0.3em] font-black uppercase px-3 py-1" data-i18n="heroTopLabel">
+                            INDEPENDENT PERFORMANCE & PRODUCING ARCHIVE
+                        </span>
+                    </div>
+
+                    <!-- Giant Block Text -->
+                    <div class="space-y-4">
+                        <h1 class="stark-heading text-6xl sm:text-8xl font-black text-stark-ink tracking-tight leading-none" id="heroName">
+                            袁潔敏
+                        </h1>
+                        <p class="stark-heading text-3xl sm:text-5xl text-stark-blue tracking-tight font-bold" id="heroEnName">
+                            LOUI YUEN
+                        </p>
+                    </div>
+
+                    <!-- Clean Description -->
+                    <div class="max-w-xl text-stark-ink font-semibold text-lg border-l-4 border-stark-ink pl-4 py-1" data-i18n="heroSubtitle">
+                        香港跨領域藝術實踐：編導、戲劇構作與創意監製，以文本為核心，連結劇場美學與社會文化切片。
+                    </div>
+                </div>
+
+                <!-- Action Blocks (Architectural Layout) -->
+                <div class="lg:col-span-4 flex flex-col justify-between border-t-2 lg:border-t-0 lg:border-l-2 border-stark-ink pt-8 lg:pt-0 lg:pl-12 space-y-8">
+                    <div class="space-y-4">
+                        <div class="text-xs uppercase font-black tracking-widest text-stark-muted" data-i18n="heroFocusLabel">CORE DISCIPLINARY</div>
+                        <ul class="space-y-2 text-sm font-bold text-stark-ink">
+                            <li class="flex items-center space-x-2">
+                                <span class="w-1.5 h-1.5 bg-stark-blue"></span>
+                                <span data-i18n="tagProducer">創意監製 · Creative Producing</span>
+                            </li>
+                            <li class="flex items-center space-x-2">
+                                <span class="w-1.5 h-1.5 bg-stark-blue"></span>
+                                <span data-i18n="tagDramaturg">戲劇構作 · Dramaturg</span>
+                            </li>
+                            <li class="flex items-center space-x-2">
+                                <span class="w-1.5 h-1.5 bg-stark-blue"></span>
+                                <span data-i18n="tagDirector">編導評論 · Writing & Directing</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="space-y-3 pt-6">
+                        <a href="#about" class="block w-full text-center py-4 bg-stark-ink hover:bg-stark-blue text-white font-black text-xs uppercase tracking-widest transition duration-200" data-i18n="heroBtnExplore">
+                            探索實踐 EXPLORE WORKS
+                        </a>
+                        <a href="#contact" class="block w-full text-center py-4 border-2 border-stark-ink bg-white hover:bg-stark-ink hover:text-white text-stark-ink font-black text-xs uppercase tracking-widest transition duration-200" data-i18n="heroBtnContact">
+                            合作洽談 CONTACT
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </header>
+
+    <!-- Bio Section (Grid Panel Style) -->
+    <section id="about" class="border-b-2 border-stark-ink max-w-7xl mx-auto w-full">
+        <div class="grid grid-cols-1 lg:grid-cols-12">
+            
+            <!-- Grid Cell: Title & Info -->
+            <div class="lg:col-span-4 p-8 lg:p-12 lg:border-r-2 border-b-2 lg:border-b-0 border-stark-ink bg-white flex flex-col justify-between">
+                <div>
+                    <span class="text-stark-blue text-xs font-black tracking-[0.25em] uppercase block mb-2">01 / IDENTITY</span>
+                    <h2 class="stark-heading text-4xl font-black text-stark-ink tracking-tight" data-i18n="sectionAboutTitle">關於袁潔敏</h2>
+                    <p class="text-sm text-stark-muted mt-2 font-medium">Bilingual Contemporary Theatre Practice in Hong Kong</p>
+                </div>
+
+                <!-- Academic Block (Boxed like a zine page) -->
+                <div class="mt-12 p-6 border-2 border-stark-ink bg-stark-chalk space-y-6">
+                    <span class="text-[10px] font-black uppercase tracking-widest text-white bg-stark-ink px-2.5 py-1" data-i18n="eduHeader">ACADEMICS</span>
+                    
+                    <div class="space-y-4 text-xs font-bold leading-relaxed text-stark-ink">
+                        <div>
+                            <p class="font-bold text-stark-blue" data-i18n="edu1Degree">MA in Theatre Criticism and Dramaturgy</p>
+                            <p class="text-stark-muted mt-1" data-i18n="edu1Inst">Royal Central School of Speech and Drama, London</p>
+                        </div>
+                        <div class="h-[1px] bg-stark-borderLight"></div>
+                        <div>
+                            <p class="font-bold text-stark-blue" data-i18n="edu2Degree">BA (Hons) in Politics and Social Anthropology</p>
+                            <p class="text-stark-muted mt-1" data-i18n="edu2Inst">University of Manchester, UK</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Grid Cell: Narrative Biography -->
+            <div class="lg:col-span-8 p-8 lg:p-12 bg-white flex flex-col justify-between">
+                <div id="narrative-zh" class="space-y-6 text-stark-ink text-base sm:text-lg leading-relaxed font-medium">
+                    <p class="text-stark-blue text-2xl font-black tracking-tight border-b-2 border-stark-ink pb-4">
+                        「劇場監製、戲劇構作、編導 — 駐香港。」
+                    </p>
+                    <p class="pt-2">
+                        袁潔敏（Loui Yuen）現於香港遊走多個藝術機構及劇團，從事劇場監製、戲劇構作、編導及評論工作。她致力於連結文本、演出與觀眾，並在多元美學與多學科之間搭起溝通的橋樑。
+                    </p>
+                    <p>
+                        製作項目包括西九文化區 × 香港話劇團旗艦音樂劇《大狀王》（預演、首演及 2025 重演）、香港藝術節「賽馬會當代舞蹈平台」（2021），以及神戲劇場《2 呃 22ART》（2022）、《極地謎情》（2023）及《螳螂捕蟬》（2025）。
+                    </p>
+                    <p>
+                        袁氏為前進進戲劇工作坊「三年共桌」計劃成員（2023–2025），於 2024 年發表編導作品（講座劇場演出）《燃燒的星與迷的圖像》（The Anonymous Many and Their Spotlighted One）。同年，她亦以戲劇構作身份參與前進進製作《給美廸亞的男孩們》（Boys for Medea）。
+                    </p>
+                </div>
+
+                <div id="narrative-en" class="hidden space-y-6 text-stark-ink text-base sm:text-lg leading-relaxed font-medium">
+                    <p class="text-stark-blue text-2xl font-black tracking-tight border-b-2 border-stark-ink pb-4">
+                        "Theatre creative producer, dramaturg, and writer-director based in Hong Kong."
+                    </p>
+                    <p class="pt-2">
+                        Loui Yuen is an active theatre creative producer, dramaturg, writer, and critic in Hong Kong. Bridging text, physical performance, and diverse audiences, her work spans multiple institutions and independent theater scenes.
+                    </p>
+                    <p>
+                        Her prominent production credits include the blockbuster musical <strong>The Impossible Trial</strong>, co-presented by West Kowloon Cultural District and the Hong Kong Repertory Theatre (preview 2019, re-runs through 2025); the Hong Kong Arts Festival's acclaimed Jockey Club Contemporary Dance Series (2021); and Dionysus Contemporary Theatre’s major productions: Arts (2022), Enigma Variations (2023), and To Kill or To Be Killed (2025).
+                    </p>
+                    <p>
+                        An associated artist of Table To-gather, On & On Theatre Workshop’s prestigious three-year artist platform (2023–2025), Loui conceptualized and presented her lecture performance The Anonymous Many and Their Spotlighted One in 2024. In the same year, she served as the dramaturg for On & On's physical-text play Boys for Medea.
+                    </p>
+                </div>
+
+                <!-- Real-time Stats Grid -->
+                <div class="grid grid-cols-3 gap-4 pt-12 border-t-2 border-stark-ink mt-8">
+                    <div>
+                        <span class="block text-4xl font-black text-stark-ink tracking-tight font-stark">10+</span>
+                        <span class="text-[10px] text-stark-muted uppercase font-black block mt-1 leading-tight" data-i18n="statProductions">大型舞台製作<br>Stage Productions</span>
+                    </div>
+                    <div>
+                        <span class="block text-4xl font-black text-stark-ink tracking-tight font-stark">3+</span>
+                        <span class="text-[10px] text-stark-muted uppercase font-black block mt-1 leading-tight" data-i18n="statRoles">多元藝術崗位<br>Creative Core Roles</span>
+                    </div>
+                    <div>
+                        <span class="block text-4xl font-black text-stark-ink tracking-tight font-stark">2018</span>
+                        <span class="text-[10px] text-stark-muted uppercase font-black block mt-1 leading-tight" data-i18n="statSince">投身劇場創作<br>Active Since</span>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Practices Section (Stark Horizontal Rows / Rooftop Style) -->
+    <section id="philosophy" class="border-b-2 border-stark-ink w-full bg-white">
+        <!-- Title Banner -->
+        <div class="max-w-7xl mx-auto border-b-2 border-stark-ink py-10 px-8 flex flex-col md:flex-row md:items-center md:justify-between bg-stark-chalk">
+            <div>
+                <span class="text-stark-blue text-xs font-black tracking-[0.25em] uppercase block mb-1">02 / CORE ROLES</span>
+                <h2 class="stark-heading text-3xl font-black text-stark-ink tracking-tight" data-i18n="rolesTitle">多維的劇場實踐</h2>
+            </div>
+            <p class="text-sm font-semibold text-stark-muted max-w-sm mt-2 md:mt-0" data-i18n="rolesDesc">遊走於文本研究、演出整合與市場語境之間，建構獨特的藝術視角。</p>
+        </div>
+
+        <!-- 3 Horizontal Rows resembling architectural indexes -->
+        <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-3 divide-y-2 md:divide-y-0 md:divide-x-2 divide-stark-ink">
+            <!-- Row 1 -->
+            <div class="p-8 lg:p-12 hover:bg-stark-chalk transition duration-200 space-y-6">
+                <div class="text-stark-blue text-xl font-bold font-stark">02.1 /</div>
+                <h3 class="stark-heading text-2xl font-black text-stark-ink" data-i18n="role1Title">創意監製 · Creative Producing</h3>
+                <p class="text-sm text-stark-ink font-semibold leading-relaxed" data-i18n="role1Text">
+                    策劃並統籌大型製作、音樂劇及前衛跨界計劃。擅長協調整合本地頂尖藝術資源，連結大眾市場與先鋒美學，為演出注入商業活力與學術深度。
+                </p>
+            </div>
+            
+            <!-- Row 2 -->
+            <div class="p-8 lg:p-12 hover:bg-stark-chalk transition duration-200 space-y-6">
+                <div class="text-stark-blue text-xl font-bold font-stark">02.2 /</div>
+                <h3 class="stark-heading text-2xl font-black text-stark-ink" data-i18n="role2Title">戲劇構作 · Dramaturgy</h3>
+                <p class="text-sm text-stark-ink font-semibold leading-relaxed" data-i18n="role2Text">
+                    結合政治、人類學背景與批判視角，協助導演解構文本、梳理表演邏輯。從文本歷史溯源、轉譯至跨學科理念落實，擔當演出背後的思想引擎。
+                </p>
+            </div>
+
+            <!-- Row 3 -->
+            <div class="p-8 lg:p-12 hover:bg-stark-chalk transition duration-200 space-y-6">
+                <div class="text-stark-blue text-xl font-bold font-stark">02.3 /</div>
+                <h3 class="stark-heading text-2xl font-black text-stark-ink" data-i18n="role3Title">編導與評論 · Writing & Directing</h3>
+                <p class="text-sm text-stark-ink font-semibold leading-relaxed" data-i18n="role3Text">
+                    探索現代社會與個體生存的模糊地帶，形式橫跨講座劇場、先鋒戲劇、評論散文及文本編寫。以敏銳筆觸剖析當代議題，直面社會與藝術本體。
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Selected Key Projects (Index Cards) -->
+    <section id="works" class="border-b-2 border-stark-ink w-full bg-white">
+        <!-- Section Header -->
+        <div class="max-w-7xl mx-auto border-b-2 border-stark-ink py-10 px-8 flex flex-col md:flex-row md:items-end md:justify-between bg-stark-chalk">
+            <div class="space-y-1">
+                <span class="text-stark-blue text-xs font-black tracking-[0.25em] uppercase block">03 / HIGHLIGHTS</span>
+                <h2 class="stark-heading text-3xl font-black text-stark-ink tracking-tight" data-i18n="selectedTitle">精選製作 & 藝術項目</h2>
+            </div>
+            <a href="#archive" class="mt-4 md:mt-0 inline-flex items-center space-x-2 text-xs font-black uppercase text-stark-blue hover:text-stark-ink transition">
+                <span data-i18n="selectedViewAllBtn">瀏覽全部完整檔案 ARCHIVE</span>
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+            </a>
+        </div>
+
+        <!-- 2x2 Grid with high-contrast architectural framing -->
+        <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 divide-y-2 lg:divide-y-0 lg:divide-x-2 divide-stark-ink">
+            <!-- Card 1 -->
+            <div class="p-8 lg:p-12 hover:bg-stark-chalk transition duration-200 flex flex-col justify-between border-b-2 border-stark-ink lg:border-b-2">
+                <div class="space-y-6">
+                    <div class="flex items-center justify-between">
+                        <span class="px-2.5 py-1 border border-stark-ink text-[10px] font-black uppercase tracking-widest text-stark-blue bg-white">2025 - 2026</span>
+                        <span class="text-xs text-stark-muted font-bold tracking-widest uppercase">WestK x Ivanhoe Lam</span>
+                    </div>
+                    <h3 class="stark-heading text-3xl font-black text-stark-ink" data-i18n="f1Title">Hedwig and the Angry Inch 《搖滾芭比》</h3>
+                    <p class="text-xs text-stark-blue font-bold tracking-wider" data-i18n="f1Presenter">WestK Performing Arts × Ivanhoe Lam × Jordan Cheng</p>
+                    <p class="text-sm text-stark-ink font-semibold leading-relaxed" data-i18n="f1Desc">
+                        聯合西九文化區藝術家，全面重構經典搖滾劇作。Loui 於此案擔任劇場構作與執行監製，在極具衝擊力的音樂與酷兒敘事中，開展極具深度的文本梳理與製作統籌。
+                    </p>
+                </div>
+                <div class="pt-8 mt-8 border-t border-stark-borderLight flex items-center justify-between text-xs font-bold text-stark-muted">
+                    <span data-i18n="f1RoleLabel">擔綱：劇場構作及執行監製</span>
+                    <span class="text-[10px] uppercase font-black text-stark-blue">PRODUCTION</span>
+                </div>
+            </div>
+
+            <!-- Card 2 -->
+            <div class="p-8 lg:p-12 hover:bg-stark-chalk transition duration-200 flex flex-col justify-between border-b-2 border-stark-ink lg:border-b-2">
+                <div class="space-y-6">
+                    <div class="flex items-center justify-between">
+                        <span class="px-2.5 py-1 border border-stark-ink text-[10px] font-black uppercase tracking-widest text-stark-blue bg-white">2022 - 2025</span>
+                        <span class="text-xs text-stark-muted font-bold tracking-widest uppercase">WKCD x HKREP</span>
+                    </div>
+                    <h3 class="stark-heading text-3xl font-black text-stark-ink" data-i18n="f2Title">The Impossible Trial《大狀王》</h3>
+                    <p class="text-xs text-stark-blue font-bold tracking-wider" data-i18n="f2Presenter">West Kowloon Cultural District × Hong Kong Repertory Theatre</p>
+                    <p class="text-sm text-stark-ink font-semibold leading-relaxed" data-i18n="f2Desc">
+                        香港音樂劇史詩級里程碑之作。袁潔敏參與前期預演，並於 2025 年大型重演中出任監製（Producer），協力調度香港頂級舞台與製作班底，呈現震撼觀眾心靈的正義之辯。
+                    </p>
+                </div>
+                <div class="pt-8 mt-8 border-t border-stark-borderLight flex items-center justify-between text-xs font-bold text-stark-muted">
+                    <span data-i18n="f2RoleLabel">擔綱：監製</span>
+                    <span class="text-[10px] uppercase font-black text-stark-blue">TOURING</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 divide-y-2 lg:divide-y-0 lg:divide-x-2 divide-stark-ink">
+            <!-- Card 3 -->
+            <div class="p-8 lg:p-12 hover:bg-stark-chalk transition duration-200 flex flex-col justify-between border-b-2 lg:border-b-0 border-stark-ink">
+                <div class="space-y-6">
+                    <div class="flex items-center justify-between">
+                        <span class="px-2.5 py-1 border border-stark-ink text-[10px] font-black uppercase tracking-widest text-stark-blue bg-white">2024</span>
+                        <span class="text-xs text-stark-muted font-bold tracking-widest uppercase">On & On Theatre Workshop</span>
+                    </div>
+                    <h3 class="stark-heading text-3xl font-black text-stark-ink" data-i18n="f3Title">The Anonymous Many... 《燃燒的星與迷的圖像》</h3>
+                    <p class="text-xs text-stark-blue font-bold tracking-wider" data-i18n="f3Presenter">On & On Theatre Workshop, Table To-gather</p>
+                    <p class="text-sm text-stark-ink font-semibold leading-relaxed" data-i18n="f3Desc">
+                        前進進「三年共桌」藝術平台計劃發表作。Loui 自編自導的講座劇場表演，解構集體與個體的凝視，對現代劇場、歷史碎片以及幕後被遺忘的集體進行發人深省的探索。
+                    </p>
+                </div>
+                <div class="pt-8 mt-8 border-t border-stark-borderLight flex items-center justify-between text-xs font-bold text-stark-muted">
+                    <span data-i18n="f3RoleLabel">擔綱：文本及聯合導演</span>
+                    <span class="text-[10px] uppercase font-black text-stark-blue">LECTURE PERFORMANCE</span>
+                </div>
+            </div>
+
+            <!-- Card 4 -->
+            <div class="p-8 lg:p-12 hover:bg-stark-chalk transition duration-200 flex flex-col justify-between">
+                <div class="space-y-6">
+                    <div class="flex items-center justify-between">
+                        <span class="px-2.5 py-1 border border-stark-ink text-[10px] font-black uppercase tracking-widest text-stark-blue bg-white">2022 - 2025</span>
+                        <span class="text-xs text-stark-muted font-bold tracking-widest uppercase">Dionysus Contemporary Theatre</span>
+                    </div>
+                    <h3 class="stark-heading text-3xl font-black text-stark-ink" data-i18n="f4Title">Dionysus Series 神戲劇場系列</h3>
+                    <p class="text-xs text-stark-blue font-bold tracking-wider" data-i18n="f4Presenter">Dionysus Contemporary Theatre</p>
+                    <p class="text-sm text-stark-ink font-semibold leading-relaxed" data-i18n="f4Desc">
+                        長年與神戲劇場深度合作，為其引進及統籌多部重磅大戲。包括《2 呃 22ART》（2022）、《極地謎情》（2023）及《螳螂捕蟬》（2025），負責高質量的創意監製與統籌。
+                    </p>
+                </div>
+                <div class="pt-8 mt-8 border-t border-stark-borderLight flex items-center justify-between text-xs font-bold text-stark-muted">
+                    <span data-i18n="f4RoleLabel">擔綱：監製</span>
+                    <span class="text-[10px] uppercase font-black text-stark-blue">THEATRE</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contemporary Timeline Searchable Archive (Stark Index Table) -->
+    <section id="archive" class="border-b-2 border-stark-ink w-full bg-white">
+        <!-- Header Panel -->
+        <div class="max-w-7xl mx-auto border-b-2 border-stark-ink py-12 px-8 bg-stark-chalk">
+            <span class="text-stark-blue text-xs font-black tracking-[0.25em] uppercase block mb-1">04 / CHRONOLOGY</span>
+            <h2 class="stark-heading text-3xl font-black text-stark-ink tracking-tight" data-i18n="archiveTitle">完整作品 & 實踐檔案</h2>
+            <p class="text-sm font-semibold text-stark-muted max-w-2xl mt-2" data-i18n="archiveDesc">記錄 2018 年至今於戲劇構作、創意監製、編導、學術研討及推廣計劃等各領域的完整實踐。支援按崗位與關鍵字即時檢索。</p>
+        </div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+            <!-- Stark Filters and Search Box -->
+            <div class="flex flex-col lg:flex-row gap-6 items-stretch lg:items-center justify-between pb-8 border-b-2 border-stark-ink">
+                <!-- Search Box -->
+                <div class="relative w-full lg:w-96">
+                    <input type="text" id="archiveSearch" placeholder="搜尋項目或劇團... / Search..." class="w-full px-4 py-3 pl-10 border-2 border-stark-ink bg-white text-sm text-stark-ink font-bold placeholder-stark-muted focus:outline-none focus:ring-1 focus:ring-stark-blue transition">
+                    <span class="absolute left-3.5 top-3.5 text-stark-ink">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
+                    </span>
+                </div>
+
+                <!-- Custom Stark Buttons for Filters -->
+                <div class="flex flex-wrap gap-2">
+                    <button class="filter-pill active px-4 py-2 border-2 border-stark-ink text-xs font-black tracking-wider transition bg-stark-ink text-white shadow-[2px_2px_0px_rgba(0,0,0,1)]" data-filter="all" data-i18n="filterAll">
+                        全部 All
+                    </button>
+                    <button class="filter-pill px-4 py-2 border-2 border-stark-ink text-xs font-black tracking-wider transition bg-white text-stark-ink hover:bg-stark-chalk" data-filter="producer" data-i18n="filterProducer">
+                        監製/策劃 Producing
+                    </button>
+                    <button class="filter-pill px-4 py-2 border-2 border-stark-ink text-xs font-black tracking-wider transition bg-white text-stark-ink hover:bg-stark-chalk" data-filter="dramaturg" data-i18n="filterDramaturg">
+                        戲劇構作 Dramaturgy
+                    </button>
+                    <button class="filter-pill px-4 py-2 border-2 border-stark-ink text-xs font-black tracking-wider transition bg-white text-stark-ink hover:bg-stark-chalk" data-filter="writer-director" data-i18n="filterDirector">
+                        編導 Writing-Directing
+                    </button>
+                    <button class="filter-pill px-4 py-2 border-2 border-stark-ink text-xs font-black tracking-wider transition bg-white text-stark-ink hover:bg-stark-chalk" data-filter="talk-education" data-i18n="filterOther">
+                        講座/教育 Talk & Edu
+                    </button>
+                </div>
+            </div>
+
+            <!-- Stark Borders Table -->
+            <div class="mt-8 overflow-hidden border-2 border-stark-ink bg-white shadow-[4px_4px_0px_rgba(13,13,14,1)]">
+                <div class="overflow-x-auto">
+                    <table class="min-w-full divide-y-2 divide-stark-ink text-left">
+                        <thead class="bg-stark-chalk font-stark">
+                            <tr>
+                                <th scope="col" class="px-6 py-4 text-xs font-black uppercase tracking-widest text-stark-ink w-24 border-r-2 border-stark-ink" data-i18n="tableHeadYear">年份 Year</th>
+                                <th scope="col" class="px-6 py-4 text-xs font-black uppercase tracking-widest text-stark-ink" data-i18n="tableHeadTitle">項目名稱 Project Title</th>
+                                <th scope="col" class="px-6 py-4 text-xs font-black uppercase tracking-widest text-stark-muted hidden md:table-cell" data-i18n="tableHeadOrg">主辦/合作機構 Partner</th>
+                                <th scope="col" class="px-6 py-4 text-xs font-black uppercase tracking-widest text-stark-blue" data-i18n="tableHeadRole">崗位 Role</th>
+                            </tr>
+                        </thead>
+                        <tbody id="archiveTableBody" class="divide-y-2 divide-stark-ink text-sm text-stark-ink font-semibold">
+                            <!-- Dynamic rendering of rows -->
+                        </tbody>
+                    </table>
+                </div>
+                
+                <!-- Table Empty State -->
+                <div id="archiveEmptyState" class="hidden py-16 text-center text-stark-muted font-bold text-sm" data-i18n="archiveEmpty">
+                    未有找到符合篩選條件的項目。
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contacts & Commission Form (High Contrast Layout) -->
+    <section id="contact" class="max-w-7xl mx-auto w-full flex-grow">
+        <div class="grid grid-cols-1 lg:grid-cols-12 divide-y-2 lg:divide-y-0 lg:divide-x-2 divide-stark-ink">
+            
+            <!-- Left Info Cell -->
+            <div class="lg:col-span-6 p-8 lg:p-12 space-y-6 bg-white flex flex-col justify-between">
+                <div class="space-y-4">
+                    <span class="text-stark-blue text-xs font-black tracking-[0.25em] uppercase block">05 / COMMISSIONS</span>
+                    <h2 class="stark-heading text-4xl lg:text-5xl font-black text-stark-ink tracking-tight" data-i18n="contactTitle">合作與邀約</h2>
+                    
+                    <div id="contact-desc-zh" class="space-y-4 text-stark-ink font-medium text-sm sm:text-base leading-relaxed">
+                        <p>
+                            不論是商業舞台大作策劃、委約創作、前衛物理與講座劇場、海外劇本翻譯，或是深入的戲劇構作（Dramaturgy）學術諮詢，袁潔敏與 <strong>Kova Workshop</strong> 均提供高水準的專業支持。
+                        </p>
+                        <p class="text-sm font-black text-stark-blue">歡迎透過電子郵件與我們交流，共同拓展劇場創作的跨界邊界。</p>
+                    </div>
+
+                    <div id="contact-desc-en" class="hidden space-y-4 text-stark-ink font-medium text-sm sm:text-base leading-relaxed">
+                        <p>
+                            Whether you are planning a large-scale theatrical production, seeking commissioning writers or directors, organizing avant-garde performing arts camps, or requiring expert dramaturgical consultations for physical theatre or cross-media events, Loui Yuen and her independent practice <strong>Kova Workshop</strong> are here to collaborate.
+                        </p>
+                        <p class="text-sm font-black text-stark-blue">Reach out via email today to bring outstanding narratives to life.</p>
+                    </div>
+                </div>
+
+                <!-- Instant Action Email Copy -->
+                <div class="space-y-4 pt-6 border-t-2 border-stark-ink">
+                    <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+                        <div class="bg-stark-chalk px-4 py-3.5 border-2 border-stark-ink flex items-center justify-between flex-grow">
+                            <span class="text-stark-ink font-mono text-sm font-black tracking-tight break-all" id="emailText">louiyuen@kovaworkshop.com</span>
+                        </div>
+                        <button onclick="copyEmail()" class="px-6 py-3.5 bg-stark-ink hover:bg-stark-blue text-white font-black text-xs tracking-widest uppercase transition duration-200 shadow-[2px_2px_0px_rgba(0,0,0,1)] active:translate-x-[1px] active:translate-y-[1px] active:shadow-none">
+                            <span id="copyBtnText" data-i18n="contactCopyBtn">複製電郵 COPY</span>
+                        </button>
+                    </div>
+
+                    <p class="text-xs text-stark-muted font-bold flex items-center space-x-2">
+                        <span class="w-2 h-2 rounded-full bg-stark-blue"></span>
+                        <span>Hong Kong · 香港 / Kova Workshop Studio</span>
+                    </p>
+                </div>
+            </div>
+
+            <!-- Right Form Cell -->
+            <div class="lg:col-span-6 p-8 lg:p-12 bg-stark-chalk">
+                <form id="contactForm" onsubmit="handleFormSubmit(event)" class="space-y-4">
+                    <div>
+                        <label class="block text-xs uppercase tracking-widest text-stark-ink font-black mb-1.5" data-i18n="formName">閣下姓名 / Name</label>
+                        <input type="text" required class="w-full bg-white border-2 border-stark-ink px-4 py-2.5 text-sm font-bold text-stark-ink focus:outline-none focus:border-stark-blue" placeholder="E.g. Loui Yuen">
+                    </div>
+                    <div>
+                        <label class="block text-xs uppercase tracking-widest text-stark-ink font-black mb-1.5" data-i18n="formEmail">電子郵件 / Email</label>
+                        <input type="email" required class="w-full bg-white border-2 border-stark-ink px-4 py-2.5 text-sm font-bold text-stark-ink focus:outline-none focus:border-stark-blue" placeholder="example@kovaworkshop.com">
+                    </div>
+                    <div>
+                        <label class="block text-xs uppercase tracking-widest text-stark-ink font-black mb-1.5" data-i18n="formSubject">查詢主題 / Subject</label>
+                        <input type="text" required class="w-full bg-white border-2 border-stark-ink px-4 py-2.5 text-sm font-bold text-stark-ink focus:outline-none focus:border-stark-blue" placeholder="E.g. 劇作委約合作">
+                    </div>
+                    <div>
+                        <label class="block text-xs uppercase tracking-widest text-stark-ink font-black mb-1.5" data-i18n="formMessage">訊息內容 / Message</label>
+                        <textarea rows="4" required class="w-full bg-white border-2 border-stark-ink px-4 py-2.5 text-sm font-bold text-stark-ink focus:outline-none focus:border-stark-blue" placeholder="請在此填寫您的想法與合作大綱..."></textarea>
+                    </div>
+                    <button type="submit" class="w-full py-4 bg-stark-ink hover:bg-stark-blue text-white font-black text-xs tracking-widest uppercase transition duration-200 shadow-[3px_3px_0px_rgba(0,0,0,1)] active:translate-x-[1px] active:translate-y-[1px] active:shadow-none">
+                        送出查詢 SUBMIT INQUIRY
+                    </button>
+                </form>
+                
+                <!-- Success State inside Cell -->
+                <div id="formSuccessMsg" class="hidden text-center py-16 space-y-6">
+                    <div class="inline-flex items-center justify-center w-12 h-12 rounded-full bg-stark-blue text-white font-black font-stark">
+                        ✓
+                    </div>
+                    <div class="space-y-2">
+                        <h4 class="stark-heading text-2xl font-black text-stark-ink" data-i18n="formSuccessTitle">訊息傳送模擬成功</h4>
+                        <p class="text-xs text-stark-muted leading-relaxed max-w-sm mx-auto" data-i18n="formSuccessText">多謝您的來信。如果您是真實用戶，亦可以直接複製左方的官方信箱直接發信，我們將盡快回覆您！</p>
+                    </div>
+                    <button onclick="resetForm()" class="px-6 py-2.5 border-2 border-stark-ink bg-white text-xs font-black hover:bg-stark-ink hover:text-white transition" data-i18n="formSuccessBackBtn">返回填寫</button>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-stark-ink border-t-2 border-stark-ink py-12 text-center text-xs text-stark-muted space-y-4">
+        <div class="max-w-7xl mx-auto px-4">
+            <h3 class="stark-heading text-lg text-white font-black tracking-[0.25em] uppercase">KOVA WORKSHOP</h3>
+            <p class="mt-2 text-[10px] tracking-wider text-stark-muted">
+                <span data-i18n="footerNote">Kova Workshop 為袁潔敏獨立工作室 · Kova Workshop is the independent practice of Loui Yuen.</span>
+            </p>
+            <div class="flex justify-center space-x-6 py-4 font-black uppercase tracking-widest text-[10px]">
+                <a href="#about" class="text-stark-muted hover:text-white transition">About</a>
+                <a href="#works" class="text-stark-muted hover:text-white transition">Selected Works</a>
+                <a href="#archive" class="text-stark-muted hover:text-white transition">Archive</a>
+                <a href="#contact" class="text-stark-muted hover:text-white transition">Contact</a>
+            </div>
+            <p class="text-[9px] text-gray-500 font-medium">&copy; <span id="currentYear">2026</span> Kova Workshop. Designed under contemporary grid aesthetic. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Main dynamic JS -->
+    <script>
+        // Setup current year dynamically
+        document.getElementById('currentYear').textContent = new Date().getFullYear();
+
+        // Mobile Menu logic
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        const menuIcon = document.getElementById('menuIcon');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+            if (mobileMenu.classList.contains('hidden')) {
+                menuIcon.setAttribute('d', 'M4 6h16M4 12h16M4 18h16');
+            } else {
+                menuIcon.setAttribute('d', 'M6 18L18 6M6 6l12 12');
+            }
+        });
+
+        const mobileNavLinks = document.querySelectorAll('.mobile-nav-link');
+        mobileNavLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+                menuIcon.setAttribute('d', 'M4 6h16M4 12h16M4 18h16');
+            });
+        });
+
+        // Copy email helper
+        function copyEmail() {
+            const email = document.getElementById('emailText').innerText;
+            const dummy = document.createElement("input");
+            document.body.appendChild(dummy);
+            dummy.value = email;
+            dummy.select();
+            document.execCommand("copy");
+            document.body.removeChild(dummy);
+
+            const copyBtnText = document.getElementById('copyBtnText');
+            
+            copyBtnText.innerText = currentLang === 'zh' ? '已複製！' : 'COPIED!';
+            copyBtnText.classList.add('text-stark-blue');
+            setTimeout(() => {
+                copyBtnText.innerText = currentLang === 'zh' ? '複製電郵 COPY' : 'COPY EMAIL';
+                copyBtnText.classList.remove('text-stark-blue');
+            }, 2000);
+        }
+
+        // Contact Form simulation
+        function handleFormSubmit(event) {
+            event.preventDefault();
+            document.getElementById('contactForm').classList.add('hidden');
+            document.getElementById('formSuccessMsg').classList.remove('hidden');
+        }
+
+        function resetForm() {
+            document.getElementById('contactForm').reset();
+            document.getElementById('contactForm').classList.remove('hidden');
+            document.getElementById('formSuccessMsg').classList.add('hidden');
+        }
+
+        // --- Bilingual Language Pack & Switch Logic ---
+        let currentLang = 'zh';
+
+        const translations = {
+            zh: {
+                navAbout: "關於 About",
+                navRoles: "實踐 Roles",
+                navWorks: "精選 Works",
+                navArchive: "檔案 Archive",
+                navContact: "聯絡 Contact",
+                heroTopLabel: "INDEPENDENT PERFORMANCE & PRODUCING ARCHIVE",
+                heroSubtitle: "香港跨領域藝術實踐：編導、戲劇構作與創意監製，以文本為核心，連結劇場美學與社會文化切片。",
+                tagProducer: "創意監製 · Creative Producing",
+                tagDramaturg: "戲劇構作 · Dramaturg",
+                tagDirector: "編導評論 · Writing & Directing",
+                heroFocusLabel: "CORE DISCIPLINARY",
+                heroBtnExplore: "探索實踐 EXPLORE WORKS",
+                heroBtnContact: "合作洽談 CONTACT",
+                sectionAboutTitle: "關於袁潔敏",
+                eduHeader: "ACADEMICS",
+                edu1Degree: "戲劇評論及戲劇構作碩士",
+                edu1Inst: "倫敦中央演講及戲劇學院 (RCSSD)",
+                edu2Degree: "政治及社會人類學（榮譽）學士",
+                edu2Inst: "英國曼徹斯特大學 (University of Manchester)",
+                statProductions: "大型舞台製作<br>Stage Productions",
+                statRoles: "多元藝術崗位<br>Creative Core Roles",
+                statSince: "投身劇場創作<br>Active Since",
+                rolesTitle: "多維的劇場實踐",
+                rolesDesc: "遊走於文本研究、演出整合與市場語境之間，建構獨特的藝術視角。",
+                role1Title: "創意監製 · Creative Producing",
+                role1Text: "策劃並統籌大型製作、音樂劇及前衛跨界計劃。擅長協調整合本地頂尖藝術資源，連結大眾市場與先鋒美學，為演出注入商業活力與學術深度。",
+                role2Title: "戲劇構作 · Dramaturgy",
+                role2Text: "結合政治、人類學背景與批判視角，協助導演解構文本、梳理表演邏輯。從文本歷史溯源、轉譯至跨學科理念落實，擔當演出背後的思想引擎。",
+                role3Title: "編導與評論 · Writing & Directing",
+                role3Text: "探索現代社會與個體生存的模糊地帶，形式橫跨講座劇場、先鋒戲劇、評論散文及文本編寫。以敏銳筆觸剖析當代議題，直面社會與藝術本體。",
+                selectedTitle: "精選製作 & 藝術項目",
+                selectedViewAllBtn: "瀏覽全部完整檔案 ARCHIVE",
+                f1Title: "Hedwig and the Angry Inch 《搖滾芭比》",
+                f1Presenter: "WestK Performing Arts × 林俊浩 × 鄭君熾",
+                f1Desc: "聯合西九文化區藝術家，全面重構經典搖滾劇作。Loui 於此案擔任劇場構作與執行監製，在極具衝擊力的音樂與酷兒敘事中，開展極具深度的文本梳理與製作統籌。",
+                f1RoleLabel: "擔綱：劇場構作及執行監製",
+                f2Title: "The Impossible Trial《大狀王》",
+                f2Presenter: "西九文化區 × 香港話劇團",
+                f2Desc: "香港音樂劇史詩級里程碑之作。袁潔敏參與前期預演，並於 2025 年大型重演中出任監製（Producer），協力調度香港頂級舞台與製作班底，呈現震撼觀眾心靈的正義之辯。",
+                f2RoleLabel: "擔綱：監製",
+                f3Title: "The Anonymous Many... 《燃燒的星與迷的圖像》",
+                f3Presenter: "前進進戲劇工作坊 · 三年共桌",
+                f3Desc: "前進進「三年共桌」藝術平台計劃發表作。Loui 自編自導的講座劇場表演，解構集體與個體的凝視，對現代劇場、歷史碎片以及幕後被遺忘的集體進行發人深省的探索。",
+                f3RoleLabel: "擔綱：文本及聯合導演",
+                f4Title: "Dionysus Series 神戲劇場系列",
+                f4Presenter: "神戲劇場 Dionysus Contemporary Theatre",
+                f4Desc: "長年與神戲劇場深度合作，為其引進及統籌多部重磅大戲。包括《2 呃 22ART》（2022）、《極地謎情》（2023）及《螳螂捕蟬》（2025），負責高質量的創意監製與統籌。",
+                f4RoleLabel: "擔綱：監製",
+                archiveTitle: "完整作品 & 實踐檔案",
+                archiveDesc: "記錄 2018 年至今於戲劇構作、創意監製、編導、學術研討及推廣計劃等各領域的完整實踐。支援按崗位與關鍵字即時檢索。",
+                filterAll: "全部 All",
+                filterProducer: "監製/策劃 Producing",
+                filterDramaturg: "戲劇構作 Dramaturgy",
+                filterDirector: "編導 Writing-Directing",
+                filterOther: "講座/教育 Talk & Edu",
+                tableHeadYear: "年份 Year",
+                tableHeadTitle: "項目名稱 Project Title",
+                tableHeadOrg: "主辦/合作機構 Partner",
+                tableHeadRole: "崗位 Role",
+                archiveEmpty: "未有找到符合篩選條件的項目。",
+                contactTitle: "合作與邀約",
+                contactCopyBtn: "複製電郵 COPY",
+                formName: "閣下姓名 / Name",
+                formEmail: "電子郵件 / Email",
+                formSubject: "查詢主題 / Subject",
+                formMessage: "訊息內容 / Message",
+                formSuccessTitle: "訊息傳送模擬成功",
+                formSuccessText: "多謝您的來信。如果您是真實用戶，亦可以直接複製左方的官方信箱直接發信，我們將盡快回覆您！",
+                formSuccessBackBtn: "返回填寫",
+                footerNote: "Kova Workshop 為袁潔敏獨立工作室 · Kova Workshop is the independent practice of Loui Yuen."
+            },
+            en: {
+                navAbout: "About",
+                navRoles: "Roles",
+                navWorks: "Highlights",
+                navArchive: "Archive",
+                navContact: "Contact",
+                heroTopLabel: "INDEPENDENT PERFORMANCE & PRODUCING ARCHIVE",
+                heroSubtitle: "Hong Kong cross-disciplinary theater practitioner. Linking text, dramaturgical methodology, and creative producing with critical social anthropology insights.",
+                tagProducer: "Creative Producing",
+                tagDramaturg: "Dramaturgy",
+                tagDirector: "Writing & Directing",
+                heroFocusLabel: "CORE DISCIPLINARY",
+                heroBtnExplore: "EXPLORE WORKS",
+                heroBtnContact: "CONTACT",
+                sectionAboutTitle: "About Loui Yuen",
+                eduHeader: "ACADEMICS",
+                edu1Degree: "MA in Theatre Criticism & Dramaturgy",
+                edu1Inst: "Royal Central School of Speech and Drama",
+                edu2Degree: "BA (Hons) in Politics & Social Anthropology",
+                edu2Inst: "University of Manchester, UK",
+                statProductions: "Stage Productions",
+                statRoles: "Creative Core Roles",
+                statSince: "Active Since",
+                rolesTitle: "Multidimensional Practice",
+                rolesDesc: "Navigating between script research, design coordination, and audience contexts to construct unique artistic dialogue.",
+                role1Title: "Creative Producing",
+                role1Text: "Planning and coordinating large-scale projects, musicals, and physical theatres. Expertly aligning top artistic collaborators with target markets.",
+                role2Title: "Dramaturgy",
+                role2Text: "Combining political and sociological lenses to help directors deconstruct text, unpack play dynamics, and adapt historical or non-latin scripts.",
+                role3Title: "Writing & Directing",
+                role3Text: "Interrogating modern narratives and social margins via lecture performances, avant-garde pieces, theatrical critical essays, and scriptwriting.",
+                selectedTitle: "Featured Projects",
+                selectedViewAllBtn: "VIEW COMPLETE ARCHIVE",
+                f1Title: "Hedwig and the Angry Inch",
+                f1Presenter: "WestK Performing Arts × Ivanhoe Lam × Jordan Cheng",
+                f1Desc: "A major contemporary re-staging of the iconic rock musical. Loui serves as Dramaturg and Deputy Producer, facilitating text exploration and production management.",
+                f1RoleLabel: "Role: Dramaturg & Deputy Producer",
+                f2Title: "The Impossible Trial - a musical",
+                f2Presenter: "West Kowloon Cultural District x Hong Kong Repertory Theatre",
+                f2Desc: "A phenomenal milestone in Hong Kong musical theater history. Loui was involved since previews and serves as the Producer for the grand 2025 re-runs.",
+                f2RoleLabel: "Role: Producer",
+                f3Title: "The Anonymous Many and Their Spotlighted One",
+                f3Presenter: "On & On Theatre Workshop, Table To-gather",
+                f3Desc: "A lecture performance created under On & On's 'Table To-gather' artist platform. Exploring gazes, history, and the collective memory behind the theater scenes.",
+                f3RoleLabel: "Role: Text & Co-Director",
+                f4Title: "Dionysus Contemporary Theatre Series",
+                f4Presenter: "Dionysus Contemporary Theatre",
+                f4Desc: "Deep partnership managing premium theatrical works, including local runs of Arts (2022), Enigma Variations (2023), and To Kill or To Be Killed (2025).",
+                f4RoleLabel: "Role: Producer",
+                archiveTitle: "Works Archive",
+                archiveDesc: "A comprehensive chronology of dramaturgical, producing, script adaptation, panels, and digital theatre works from 2018 to the present.",
+                filterAll: "All",
+                filterProducer: "Producing",
+                filterDramaturg: "Dramaturgy",
+                filterDirector: "Writing & Directing",
+                filterOther: "Talk & Education",
+                tableHeadYear: "Year",
+                tableHeadTitle: "Project Title",
+                tableHeadOrg: "Presenter / Company",
+                tableHeadRole: "Role",
+                archiveEmpty: "No projects matching selected filter criteria were found.",
+                contactTitle: "Inquiries & Consultations",
+                contactCopyBtn: "COPY EMAIL",
+                formName: "Name",
+                formEmail: "Email",
+                formSubject: "Subject",
+                formMessage: "Message",
+                formSuccessTitle: "Inquiry Form Simulated",
+                formSuccessText: "Thank you for reaching out! Your inquiry was successfully simulated. For real-life communications, please copy our official email directly.",
+                formSuccessBackBtn: "Back to Form",
+                footerNote: "Kova Workshop is the independent practice of Loui Yuen."
+            }
+        };
+
+        function switchLanguage(lang) {
+            currentLang = lang;
+            
+            // Toggle HTML language tag
+            document.documentElement.lang = lang === 'zh' ? 'zh-Hant' : 'en';
+
+            // Change name displays
+            const heroName = document.getElementById('heroName');
+            const heroEnName = document.getElementById('heroEnName');
+            if (lang === 'en') {
+                heroName.innerText = "LOUI YUEN";
+                heroEnName.innerText = "袁潔敏";
+                document.getElementById('narrative-zh').classList.add('hidden');
+                document.getElementById('narrative-en').classList.remove('hidden');
+                document.getElementById('contact-desc-zh').classList.add('hidden');
+                document.getElementById('contact-desc-en').classList.remove('hidden');
+            } else {
+                heroName.innerText = "袁潔敏";
+                heroEnName.innerText = "LOUI YUEN";
+                document.getElementById('narrative-zh').classList.remove('hidden');
+                document.getElementById('narrative-en').classList.add('hidden');
+                document.getElementById('contact-desc-zh').classList.remove('hidden');
+                document.getElementById('contact-desc-en').classList.add('hidden');
+            }
+
+            // Update UI components via data-i18n
+            document.querySelectorAll('[data-i18n]').forEach(element => {
+                const key = element.getAttribute('data-i18n');
+                if (translations[lang][key]) {
+                    element.innerHTML = translations[lang][key];
+                }
+            });
+
+            // Re-render Dynamic Table in the chosen language
+            renderArchiveTable();
+        }
+
+        // Language toggle button listener
+        document.getElementById('langToggle').addEventListener('click', () => {
+            const nextLang = currentLang === 'zh' ? 'en' : 'zh';
+            switchLanguage(nextLang);
+        });
+
+
+        // --- COMPREHENSIVE ARCHIVE DATASET ---
+        const rawArchiveData = [
+            {
+                year: "2026",
+                titleZh: "《搖滾芭比》Hedwig and the Angry Inch (staging)",
+                titleEn: "Hedwig and the Angry Inch (staging)",
+                orgZh: "西九文化區 × 林俊浩 × 鄭君熾",
+                orgEn: "WestK Performing Arts × Ivanhoe Lam × Jordan Cheng",
+                roleZh: "劇場構作及執行監製",
+                roleEn: "Dramaturg & Deputy Producer",
+                roles: ["dramaturg", "producer"]
+            },
+            {
+                year: "2026",
+                titleZh: "讀劇演出《午夜畫廊》 (SPOTLIGHT 2026)",
+                titleEn: "Play Reading: The Midnight Gallery (SPOTLIGHT 2026)",
+                orgZh: "大館 SPOTLIGHT 藝術節",
+                orgEn: "Tai Kwun SPOTLIGHT",
+                roleZh: "監製",
+                roleEn: "Producer",
+                roles: ["producer"]
+            },
+            {
+                year: "2026",
+                titleZh: "沉浸式故事劇場《雪山超級特攻》 (WestK FunFest)",
+                titleEn: "ALAN — Immersive Story Theatre: Snowmelt (WestK FunFest)",
+                orgZh: "西九文化區",
+                orgEn: "WestK FunFest",
+                roleZh: "劇場構作",
+                roleEn: "Dramaturg",
+                roles: ["dramaturg"]
+            },
+            {
+                year: "2026",
+                titleZh: "《雪山超級特攻數碼藝術展》 (WestK FunFest)",
+                titleEn: "ALAN — Snowmelt Digital Art Exhibition",
+                orgZh: "西九文化區",
+                orgEn: "WestK FunFest",
+                roleZh: "劇場構作",
+                roleEn: "Dramaturg",
+                roles: ["dramaturg"]
+            },
+            {
+                year: "2026",
+                titleZh: "Song From FAR Away || FAR Away From Song",
+                titleEn: "Song From FAR Away || FAR Away From Song",
+                orgZh: "前進進戲劇工作坊",
+                orgEn: "On & On Theatre Workshop",
+                roleZh: "專案經理",
+                roleEn: "Project Manager",
+                roles: ["producer"]
+            },
+            {
+                year: "2025",
+                titleZh: "音樂劇《大狀王》（重演）",
+                titleEn: "The Impossible Trial — a musical (re-run)",
+                orgZh: "西九文化區 × 香港話劇團",
+                orgEn: "West Kowloon Cultural District × Hong Kong Repertory Theatre",
+                roleZh: "監製",
+                roleEn: "Producer",
+                roles: ["producer"]
+            },
+            {
+                year: "2025",
+                titleZh: "【劇場構作實驗場 ── 探索巴爾幹文本】",
+                titleEn: "Dramaturg Lab: Exploring West Balkan Plays",
+                orgZh: "流白之間",
+                orgEn: "Between Lines",
+                roleZh: "劇場構作、譯者及主持",
+                roleEn: "Dramaturg, Translator & Moderator",
+                roles: ["dramaturg", "writer-director", "talk-education"]
+            },
+            {
+                year: "2025",
+                titleZh: "《66 號公路》讀劇演出",
+                titleEn: "The Route: Rolling On — a musical (Reading)",
+                orgZh: "創意團隊",
+                orgEn: "Creative Team",
+                roleZh: "監製",
+                roleEn: "Producer",
+                roles: ["producer"]
+            },
+            {
+                year: "2025",
+                titleZh: "《身體檔案 #001：身 海 漂流》",
+                titleEn: "Body as Archive #001: Leung Hiu Tuen Melissa",
+                orgZh: "主辦單位",
+                orgEn: "Presenter",
+                roleZh: "監製及主持",
+                roleEn: "Producer & Moderator",
+                roles: ["producer", "talk-education"]
+            },
+            {
+                year: "2025",
+                titleZh: "開放廚房 (Table To-gather 2025)",
+                titleEn: "Table To-gather 2025: Open Kitchen",
+                orgZh: "前進進戲劇工作坊",
+                orgEn: "On & On Theatre Workshop",
+                roleZh: "助理導演",
+                roleEn: "Assistant Director",
+                roles: ["writer-director"]
+            },
+            {
+                year: "2025",
+                titleZh: "共桌放映會 (Table To-gather Film Screening)",
+                titleEn: "Table To-gather Film Screening 2025",
+                orgZh: "前進進戲劇工作坊",
+                orgEn: "On & On Theatre Workshop",
+                roleZh: "分享講者",
+                roleEn: "Speaker",
+                roles: ["talk-education"]
+            },
+            {
+                year: "2025",
+                titleZh: "Hack4Arts! 2025 藝術營演出活動",
+                titleEn: "Hack4Arts! 2025 — Artsmosphere Performing Arts Camp",
+                orgZh: "大專院校/藝術組織",
+                orgEn: "Host Institution",
+                roleZh: "分享嘉賓",
+                roleEn: "Speaker",
+                roles: ["talk-education"]
+            },
+            {
+                year: "2025",
+                titleZh: "新世代劇場：創意生態研討會",
+                titleEn: "Next-Gen Theatre: Conference on Creative Ecosystem",
+                orgZh: "學術論壇",
+                orgEn: "Academic Conference",
+                roleZh: "發表人",
+                roleEn: "Presenter",
+                roles: ["talk-education"]
+            },
+            {
+                year: "2024",
+                titleZh: "《燃燒的星與迷的圖像》 (講座劇場)",
+                titleEn: "The Anonymous Many and Their Spotlighted One",
+                orgZh: "前進進戲劇工作坊 · 三年共桌計劃",
+                orgEn: "On & On Theatre Workshop, Table To-gather",
+                roleZh: "文本及聯合導演",
+                roleEn: "Text & Co-Director",
+                roles: ["writer-director"]
+            },
+            {
+                year: "2024",
+                titleZh: "《給美廸亞的男孩們》 Boys for Medea",
+                titleEn: "Boys for Medea",
+                orgZh: "前進進戲劇工作坊",
+                orgEn: "On & On Theatre Workshop",
+                roleZh: "戲劇構作",
+                roleEn: "Dramaturg",
+                roles: ["dramaturg"]
+            },
+            {
+                year: "2024",
+                titleZh: "共桌學習班：藝評對對碰",
+                titleEn: "Table To-gather Workshop 2024: Theatre Slasher",
+                orgZh: "前進進戲劇工作坊",
+                orgEn: "On & On Theatre Workshop",
+                roleZh: "導師",
+                roleEn: "Tutor",
+                roles: ["talk-education"]
+            },
+            {
+                year: "2023",
+                titleZh: "神戲劇場《極地謎情》 Enigma Variations",
+                titleEn: "Enigma Variations",
+                orgZh: "神戲劇場",
+                orgEn: "Dionysus Contemporary Theatre",
+                roleZh: "監製",
+                roleEn: "Producer",
+                roles: ["producer"]
+            },
+            {
+                year: "2022",
+                titleZh: "神戲劇場《2 呃 22ART》 Arts",
+                titleEn: "Arts",
+                orgZh: "神戲劇場",
+                orgEn: "Dionysus Contemporary Theatre",
+                roleZh: "監製",
+                roleEn: "Producer",
+                roles: ["producer"]
+            },
+            {
+                year: "2022",
+                titleZh: "Drama Quest 《港城阿牛》",
+                titleEn: "Drama Quest: Bulls of Hong Kong",
+                orgZh: "去劇場",
+                orgEn: "Go Theatre",
+                roleZh: "聯合藝術家",
+                roleEn: "Collaborating Artist",
+                roles: ["dramaturg", "writer-director"]
+            },
+            {
+                year: "2021",
+                titleZh: "香港藝術節「賽馬會當代舞蹈平台」",
+                titleEn: "Jockey Club Contemporary Dance Series",
+                orgZh: "香港藝術節",
+                orgEn: "Hong Kong Arts Festival",
+                roleZh: "監製",
+                roleEn: "Producer",
+                roles: ["producer"]
+            },
+            {
+                year: "2021",
+                titleZh: "New Energy Series 《而（我們）需要繁衍後代的十萬個理由》",
+                titleEn: "New Energy Series: 100,000 Reasons For (Us) to Procreate",
+                orgZh: "新力量劇場",
+                orgEn: "New Energy Series",
+                roleZh: "藝術合作者",
+                roleEn: "Creative Collaborator",
+                roles: ["dramaturg", "writer-director"]
+            },
+            {
+                year: "2021",
+                titleZh: "新戲劇五 FYP (New Drama V)",
+                titleEn: "New Drama V FYP",
+                orgZh: "主辦單位",
+                orgEn: "Presenter",
+                roleZh: "合作藝術家",
+                roleEn: "Collaborating Artist",
+                roles: ["dramaturg"]
+            },
+            {
+                year: "2021",
+                titleZh: "Drama Quest 《一即全／全即一》",
+                titleEn: "Drama Quest: One is All / All is One",
+                orgZh: "去劇場",
+                orgEn: "Go Theatre",
+                roleZh: "聯合藝術家",
+                roleEn: "Collaborating Artist",
+                roles: ["writer-director"]
+            },
+            {
+                year: "2019",
+                titleZh: "《真實的謊言》（自我審查版）",
+                titleEn: "Lies of the Truth (Self-Censored Edition)",
+                orgZh: "獨立發表",
+                orgEn: "Independent Stage",
+                roleZh: "編導",
+                roleEn: "Writer-Director",
+                roles: ["writer-director"]
+            },
+            {
+                year: "2018-2019",
+                titleZh: "PTI 物理劇場青年專業訓練計劃 - 年度展演",
+                titleEn: "PTI Professional Physical Theatre Youth Training Programme Showcase",
+                orgZh: "物理劇場學會",
+                orgEn: "PTI",
+                roleZh: "製作統籌 / 合作編創",
+                roleEn: "Coordinator / Creative Partner",
+                roles: ["producer", "dramaturg"]
+            },
+            {
+                year: "2018",
+                titleZh: "同流－導演實戰班結業展演",
+                titleEn: "Theatre Conexion Director's Workshop Showcase",
+                orgZh: "同流劇團",
+                orgEn: "Theatre Conexion",
+                roleZh: "參與導演 / 發表",
+                roleEn: "Participating Director",
+                roles: ["writer-director"]
+            }
+        ];
+
+        let activeFilter = 'all';
+        let searchQuery = '';
+
+        function renderArchiveTable() {
+            const tableBody = document.getElementById('archiveTableBody');
+            const emptyState = document.getElementById('archiveEmptyState');
+            tableBody.innerHTML = '';
+
+            const filteredData = rawArchiveData.filter(item => {
+                const matchesFilter = activeFilter === 'all' || item.roles.includes(activeFilter);
+                
+                const searchLower = searchQuery.toLowerCase();
+                const matchesSearch = searchQuery === '' || 
+                    item.titleZh.toLowerCase().includes(searchLower) ||
+                    item.titleEn.toLowerCase().includes(searchLower) ||
+                    item.orgZh.toLowerCase().includes(searchLower) ||
+                    item.orgEn.toLowerCase().includes(searchLower) ||
+                    item.roleZh.toLowerCase().includes(searchLower) ||
+                    item.roleEn.toLowerCase().includes(searchLower) ||
+                    item.year.includes(searchLower);
+
+                return matchesFilter && matchesSearch;
+            });
+
+            if (filteredData.length === 0) {
+                emptyState.classList.remove('hidden');
+            } else {
+                emptyState.classList.add('hidden');
+                
+                filteredData.forEach(item => {
+                    const row = document.createElement('tr');
+                    row.className = "hover:bg-stark-chalk transition duration-150 border-b border-stark-ink/40";
+                    
+                    const title = currentLang === 'zh' ? item.titleZh : item.titleEn;
+                    const org = currentLang === 'zh' ? item.orgZh : item.orgEn;
+                    const role = currentLang === 'zh' ? item.roleZh : item.roleEn;
+
+                    row.innerHTML = `
+                        <td class="px-6 py-4 whitespace-nowrap text-sm font-stark font-bold text-stark-ink border-r border-stark-ink/40">${item.year}</td>
+                        <td class="px-6 py-4 text-sm font-bold text-stark-ink">${title}</td>
+                        <td class="px-6 py-4 text-xs text-stark-muted font-bold hidden md:table-cell">${org}</td>
+                        <td class="px-6 py-4 text-xs tracking-widest uppercase font-black text-stark-blue">${role}</td>
+                    `;
+                    tableBody.appendChild(row);
+                });
+            }
+        }
+
+        // Pill Switcher
+        const pills = document.querySelectorAll('.filter-pill');
+        pills.forEach(pill => {
+            pill.addEventListener('click', (e) => {
+                pills.forEach(p => {
+                    p.classList.remove('active', 'bg-stark-ink', 'text-white', 'shadow-[2px_2px_0px_rgba(0,0,0,1)]');
+                    p.classList.add('bg-white', 'text-stark-ink', 'hover:bg-stark-chalk');
+                });
+                
+                pill.classList.add('active', 'bg-stark-ink', 'text-white', 'shadow-[2px_2px_0px_rgba(0,0,0,1)]');
+                pill.classList.remove('bg-white', 'text-stark-ink', 'hover:bg-stark-chalk');
+
+                activeFilter = pill.getAttribute('data-filter');
+                renderArchiveTable();
+            });
+        });
+
+        // Search Field input
+        const searchInput = document.getElementById('archiveSearch');
+        searchInput.addEventListener('input', (e) => {
+            searchQuery = e.target.value;
+            renderArchiveTable();
+        });
+
+        // Start App Default Language
+        switchLanguage('zh');
+
+    </script>
+</body>
+</html>
+
+```
