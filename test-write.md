@@ -1,0 +1,1 @@
+This is a temporary test file created to verify GitHub MCP write access. Safe to delete.
